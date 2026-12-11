@@ -36,7 +36,7 @@ These are synthetic realizations derived from a shared model and calibration ref
 | MATLAB response dimensions | 1 × 1 × 512 × 256 |
 | Dimension order | Transmit channel × receive channel × frequency × slow time |
 
-The sampling configuration follows the nominal 77 GHz,160 MHz, and 17 kHz settings of the public SAAB radar dataset. The stored responses are sampled channel frequency responses, rather than FMCW ADC recordings.
+The sampling configuration follows the nominal 77 GHz, 160 MHz, and 17 kHz settings of the public SAAB radar dataset((https://doi.org/10.5281/zenodo.5896641).). The stored responses are sampled channel frequency responses, rather than FMCW ADC recordings.
 
 
 ## Motion and Model Parameters
@@ -49,8 +49,8 @@ The sampling configuration follows the nominal 77 GHz,160 MHz, and 17 kHz settin
 | Body translation | Constant three-dimensional velocity within each sample |
 | Body speed range | 0–0.05 m/s |
 | Generation-plan random seed | 20261010 |
-| Scattering nodes in this generated batch | 114: 75 torso, 20 left wing, 19 right wing |
-| Maximum wing angular displacement in this batch | π/4 rad = 45° |
+| Scattering nodes in this generated batch | 115: 75 torso, 20 left wing, 20 right wing |
+| Maximum wing angular displacement in this batch | π/12 rad = 15° |
 | Target scattering-amplitude coefficient | `S_bird = 0.35` |
 
 
@@ -167,6 +167,10 @@ The 512 frequency points form the PG frequency grid; they are **not** fast-time 
 
 The `H_bird.mat` files contain the native synthetic complex response without added measured background noise. Background-added signals and spectrograms are separate derived products. The reference observer power-scale coefficient is retained in metadata, not directly applied to `H_ft`; these values should not be interpreted as received power in watts or dBm.
 
+## Computational Cost
+
+The 200 synthetic echoes were generated sequentially on an AMD Ryzen 9 9950X 16-core CPU without GPU acceleration or explicit parallelization. Total generation time was 41 min 8 s, averaging approximately 12.34 s per sample.
+
 ## Suggested Use
 
 - Studying how prescribed wingbeat parameters affect complex echoes and micro-Doppler representations.
@@ -178,3 +182,8 @@ The dataset contains bird responses only and does not by itself define a bird–
 ## Citation
 
 Please acknowledge this dataset and the associated study, “Dynamic Propagation Graph Modeling for Micro-Doppler Data Augmentation,” when using the data.
+
+## References
+
+A. Karlsson, M. Jansson, and M. Hämäläinen, “Model-Aided Drone Classification Using Convolutional Neural Networks,” 2022 IEEE Radar Conference (RadarConf22), pp. 1–6, 2022.
+https://doi.org/10.1109/RadarConf2248738.2022.9764194
