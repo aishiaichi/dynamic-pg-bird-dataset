@@ -1,6 +1,6 @@
 # Dynamic PG Bird Micro-Doppler Dataset
 
-A dataset of **200 synthetic complex bird radar responses** generated using a dynamic propagation graph (PG) model. The dataset varies wingbeat frequency, initial wingbeat phase, and body translation velocity to support micro-Doppler analysis and data augmentation for radar target recognition.
+A dataset of **1000 synthetic complex bird radar responses** generated using a dynamic propagation graph (PG) model. The dataset varies wingbeat frequency, initial wingbeat phase, and body translation velocity to support micro-Doppler analysis and data augmentation for radar target recognition.
 
 This dataset accompanies the study **“Dynamic Propagation Graph Modeling for Micro-Doppler Data Augmentation.”**
 
@@ -10,13 +10,13 @@ The bird torso and wings are represented by three-dimensional scattering nodes. 
 
 Each sample contains a complex frequency response rather than a spectrogram image or an ADC recording. The complex data support delay-domain processing and slow-time time–frequency analysis.
 
-- **200 samples**, numbered `001`–`200`.
+- **1000 samples**, numbered `001`–`1000`.
 - **160 MHz bandwidth**, centered at **77 GHz**.
 - **512 frequency points** and **256 slow-time samples** per response.
 - **17 kHz slow-time sampling rate**, providing approximately **15 ms** per sample.
 - Per-sample motion parameters provided in `sample_parameters.csv`.
 
-These are synthetic realizations derived from a shared model and calibration reference, not 200 independent radar measurements.
+These are synthetic realizations derived from a shared model and calibration reference, not 1000 independent radar measurements.
 
 ## Radar and Sampling Configuration
 
@@ -44,11 +44,10 @@ The sampling configuration follows the nominal 77 GHz, 160 MHz, and 17 kHz setti
 | Parameter | Setting |
 |---|---|
 | Sample `001` | Wingbeat frequency 9.49 Hz; initial phase 0 rad; zero body velocity |
-| Wingbeat frequency, samples `002`–`200` | Stratified sampling over 8–11 Hz |
-| Initial wingbeat phase, samples `002`–`200` | Random sampling over 0–2π rad |
+| Wingbeat frequency, samples `002`–`1000` | Stratified sampling over 8–11 Hz |
+| Initial wingbeat phase, samples `002`–`1000` | Random sampling over 0–2π rad |
 | Body translation | Constant three-dimensional velocity within each sample |
 | Body speed range | 0–0.05 m/s |
-| Generation-plan random seed | 20261010 |
 | Scattering nodes in this generated batch | 115: 75 torso, 20 left wing, 20 right wing |
 | Maximum wing angular displacement in this batch | π/12 rad = 15° |
 | Target scattering-amplitude coefficient | `S_bird = 0.35` |
@@ -78,7 +77,7 @@ dynamic-pg-bird-dataset/
     │   ├── H_bird.mat
     │   └── sample_metadata.mat
     ├── ...
-    └── sample_200/
+    └── sample_1000/
         ├── H_bird.mat
         └── sample_metadata.mat
 ```
@@ -106,7 +105,7 @@ Contains the per-sample generation configuration (`cfg`), parameter-table row (`
 
 | Column | Meaning |
 |---|---|
-| `sample_id` | Sample number, 1–200 |
+| `sample_id` | Sample number, 1–1000 |
 | `flap_hz` | Wingbeat frequency in Hz |
 | `phase_rad` | Initial wingbeat phase in radians |
 | `vx_mps`, `vy_mps`, `vz_mps` | Body velocity components in m/s |
@@ -169,7 +168,9 @@ The `H_bird.mat` files contain the native synthetic complex response without add
 
 ## Computational Cost
 
-The 200 synthetic echoes were generated sequentially on an AMD Ryzen 9 9950X 16-core CPU without GPU acceleration or explicit parallelization. Total generation time was 41 min 8 s, averaging approximately 12.34 s per sample.
+The 1000 synthetic echoes were generated sequentially on an AMD Ryzen 9 9950X 16-core CPU without GPU acceleration or explicit parallelization. Total generation time was 2 h 59 min 42 s,
+averaging 10.78 s per sample.Timing includes channel generation, MAT-file saving, and output checks, excluding spectrogram computation,
+background injection, and dataset upload.
 
 ## Suggested Use
 
